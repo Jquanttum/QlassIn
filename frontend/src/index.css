@@ -1,0 +1,80 @@
+:root {
+  --green: #1b5e3a;
+  --green-dark: #144a2d;
+  --surface: #f2f4f3;
+  --text: #1c211e;
+  --muted: #5a645e;
+  --amber: #8a5a00;
+  --red: #a12626;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--green);
+}
+
+.tagline {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.status {
+  margin: 0 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--muted);
+}
+
+.status-ok {
+  border-left-color: var(--green);
+}
+
+.status-degraded {
+  border-left-color: var(--amber);
+}
+
+.status-unreachable {
+  border-left-color: var(--red);
+}
+
+button {
+  background: var(--green);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green-dark);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
