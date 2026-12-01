@@ -22,3 +22,8 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | OD-011 | Hosting provider/region | OPEN | Needs budget and data-governance input |
 | OD-012 | Retention and privacy policy | OPEN | Needs institutional/legal input |
 | OD-013 | Notifications | PROVISIONAL | In-app first, email later |
+| PK-UUID | UUID primary keys for users, institutions and memberships | PROVISIONAL | Non-guessable IDs; fits client-generated UUIDs for offline evidence |
+| ID-MODEL | User is a global identity; role and Student/Staff ID live on Membership | PROVISIONAL | Student IDs are only unique within an institution |
+| LOGIN-ID | Students log in with institution code + Student ID; staff with email | PROVISIONAL | Refines AUTH-BASE. Needs owner confirmation. Implemented in the auth task |
+| PLATFORM-ADMIN | Platform administrator is the Django superuser, not a membership | PROVISIONAL | Keeps platform access separate from tenant roles |
+| NO-CASCADE | Institution and membership relations use PROTECT, never cascade delete | PROVISIONAL | Preserves attendance evidence |

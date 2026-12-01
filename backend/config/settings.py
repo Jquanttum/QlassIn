@@ -25,6 +25,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
+    "apps.accounts",
+    "apps.institutions",
 ]
 
 MIDDLEWARE = [
@@ -101,3 +103,7 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
+
+
+# Custom user model: must be set before the first migration.
+AUTH_USER_MODEL = "accounts.User"

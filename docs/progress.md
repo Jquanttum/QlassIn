@@ -1,29 +1,33 @@
-﻿# QlassIn Progress Record
+# QlassIn Progress Record
 
 ## Current stage
-Phase 1: Engineering foundation
+Phase 2: Identity and institutional foundation (Phase 1 backend milestone reached)
 
 ## Completed
-- Environment inspected: Python 3.13.17, pip 26.3, Node v26.13.1, npm 11.20.0, Git 2.56.0, VS Code 1.145.2
-- PostgreSQL 18 service running locally
-- Repository initialised
+- Environment inspected and recorded
+- PostgreSQL 18 running; database qattend_db and role qattend_user created
+- Repository initialised with docs baseline
+- Django project with PostgreSQL configuration (secrets in git-ignored backend/.env)
+- Custom User, Institution and Membership models with DB constraints
+- First migrations applied; 18 automated tests
 
 ## Outstanding
-- Create database qattend_db and user qattend_user
-- Django project and virtual environment
-- Django to PostgreSQL connection and health endpoint
-- Vite + React + TypeScript scaffold
-- Frontend to backend health check (Milestone 1)
+- Vite + React + TypeScript scaffold and frontend-to-backend health check (Milestone 1)
+- DRF health endpoint
+- Authentication (login backend, sessions, CSRF)
+- Tenant-scoped querying helpers and cross-tenant tests
+- Courses and enrolments
 
 ## Known issues
 - psql is not on PATH (full path: C:\Program Files\PostgreSQL\18\bin\psql.exe)
 - Project path contains a space: always quote paths
+- postgres superuser password needs a clean reset (the previous one was exposed in chat)
 
 ## Pending architectural decisions
-OD-009, OD-011, OD-012 (see decision register)
+OD-009, OD-011, OD-012, LOGIN-ID (see decision register)
 
 ## Migrations
-None yet
+accounts.0001_initial, institutions.0001_initial
 
 ## API status
 None yet
