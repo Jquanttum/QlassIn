@@ -17,20 +17,26 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | OD-006 | Late exceptions | PROVISIONAL | Lecturer/department admin, mandatory reason, audited |
 | OD-007 | PWA storage | PROVISIONAL | IndexedDB via Dexie; native fallback if tests fail |
 | OD-008 | Auth mechanism | PROVISIONAL | Django sessions + CSRF, Argon2id |
-| OD-009 | Key custody | OPEN | Recommended: backend signing, one key per institution. Needs owner approval |
+| OD-009 | Key custody: backend signs QR challenges, one Ed25519 key per institution, private key never in the student app, signing behind a Signer interface | CONFIRMED | Owner approved. Private-key storage mechanism is designed in the signing task |
 | OD-010 | Tenancy | PROVISIONAL | Shared schema, institution FK; lecturer personal workspace |
 | OD-011 | Hosting provider/region | OPEN | Needs budget and data-governance input |
 | OD-012 | Retention and privacy policy | OPEN | Needs institutional/legal input |
 | OD-013 | Notifications | PROVISIONAL | In-app first, email later |
 | PK-UUID | UUID primary keys for users, institutions and memberships | PROVISIONAL | Non-guessable IDs; fits client-generated UUIDs for offline evidence |
 | ID-MODEL | User is a global identity; role and Student/Staff ID live on Membership | PROVISIONAL | Student IDs are only unique within an institution |
-| LOGIN-ID | Students log in with index number + password; the student never types a university name | CONFIRMED | Owner decision. Institution is learned from a lecturer QR code
+| LOGIN-ID | Students log in with index number + password; the student never types a university name | CONFIRMED | Owner decision. Institution is learned from a lecturer QR code |
 | PLATFORM-ADMIN | Platform administrator is the Django superuser, not a membership | PROVISIONAL | Keeps platform access separate from tenant roles |
 | NO-CASCADE | Institution and membership relations use PROTECT, never cascade delete | PROVISIONAL | Preserves attendance evidence |
 | ONBOARD-QR | First-time students are assigned to university, department and class by a lecturer QR code | CONFIRMED | Owner decision |
 | LECT-SIGNUP | Lecturer defines university, department and class at signup | CONFIRMED | Owner decision |
 | LOGIN-MECH | Device remembers the institution learned from the QR; new device = scan any class QR once | PROVISIONAL | Resolves index-number collisions across institutions |
 | STAFF-LOGIN | Staff log in with email + password | PROVISIONAL | Not yet confirmed by owner |
-| CLAIM-POLICY | Join needs open enrolment window, roster match and lecturer approval (pending until approved) | PROVISIONAL | Prevents index-number squatting |
-| INST-VERIFY | Lecturer-created institutions are self-declared until a platform operator verifies them | PROVISIONAL | Prevents duplicate or lookalike institutions |
+| CLAIM-WINDOW-ROSTER | Join works only while the lecturer enrolment window is open, and the index number must be on the roster | CONFIRMED | Owner decision |
+| INST-SELECT | Lecturer signup searches existing institutions (and departments) and selects one; create new only if none matches | CONFIRMED | Owner decision. Public search needs rate limiting |
 | ACTIVATE-ONLINE | First account activation requires internet; offline scanning works afterwards | PROVISIONAL | Accounts live on the server |
+| CLAIM-APPROVAL | Lecturer approves first-time claims; membership is pending until approved | PROVISIONAL | Stops index-number squatting. Owner has not yet given a view |
+| INST-VERIFY | Lecturers who join an institution by selection show as unverified until the institution admin approves; never blocks them | PROVISIONAL | Mitigates false-affiliation risk |
+| FE-API-ORIGIN | Dev frontend reaches the API through a Vite proxy (same origin); production uses a reverse proxy | PROVISIONAL | Simplifies session cookies and CSRF; CORS stays configured as a fallback |
+| CLAIM-APPROVAL | Lecturer approves first-time claims; membership is pending until approved | PROVISIONAL | Stops index-number squatting. Owner has not yet given a view |
+| INST-VERIFY | Lecturers who join an institution by selection show as unverified until the institution admin approves; never blocks them | PROVISIONAL | Mitigates false-affiliation risk |
+| FE-API-ORIGIN | Dev frontend reaches the API through a Vite proxy (same origin); production uses a reverse proxy | PROVISIONAL | Simplifies session cookies and CSRF; CORS stays configured as a fallback |
