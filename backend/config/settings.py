@@ -107,3 +107,17 @@ CSRF_TRUSTED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS")
 
 # Custom user model: must be set before the first migration.
 AUTH_USER_MODEL = "accounts.User"
+
+
+# --- API errors, sessions and login throttling (Task 6) ---
+REST_FRAMEWORK["EXCEPTION_HANDLER"] = "apps.core.exceptions.api_exception_handler"
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
+    "login_ip": "20/min",
+    "login_account": "5/min",
+}
+
+SESSION_COOKIE_AGE = 60 * 60 * 12  # staff sessions last 12 hours
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG

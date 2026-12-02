@@ -30,13 +30,17 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | ONBOARD-QR | First-time students are assigned to university, department and class by a lecturer QR code | CONFIRMED | Owner decision |
 | LECT-SIGNUP | Lecturer defines university, department and class at signup | CONFIRMED | Owner decision |
 | LOGIN-MECH | Device remembers the institution learned from the QR; new device = scan any class QR once | PROVISIONAL | Resolves index-number collisions across institutions |
-| STAFF-LOGIN | Staff log in with email + password | PROVISIONAL | Not yet confirmed by owner |
+| STAFF-LOGIN | Staff log in with email + password | CONFIRMED | Owner decision. Password reset needs an email provider (open) |
 | CLAIM-WINDOW-ROSTER | Join works only while the lecturer enrolment window is open, and the index number must be on the roster | CONFIRMED | Owner decision |
 | INST-SELECT | Lecturer signup searches existing institutions (and departments) and selects one; create new only if none matches | CONFIRMED | Owner decision. Public search needs rate limiting |
 | ACTIVATE-ONLINE | First account activation requires internet; offline scanning works afterwards | PROVISIONAL | Accounts live on the server |
-| CLAIM-APPROVAL | Lecturer approves first-time claims; membership is pending until approved | PROVISIONAL | Stops index-number squatting. Owner has not yet given a view |
+| CLAIM-APPROVAL | Lecturer approves first-time claims with an approve-all-matching button; duplicate claims never auto-approve; claims can be revoked (audited) | CONFIRMED | Owner decision |
 | INST-VERIFY | Lecturers who join an institution by selection show as unverified until the institution admin approves; never blocks them | PROVISIONAL | Mitigates false-affiliation risk |
 | FE-API-ORIGIN | Dev frontend reaches the API through a Vite proxy (same origin); production uses a reverse proxy | PROVISIONAL | Simplifies session cookies and CSRF; CORS stays configured as a fallback |
-| CLAIM-APPROVAL | Lecturer approves first-time claims; membership is pending until approved | PROVISIONAL | Stops index-number squatting. Owner has not yet given a view |
+| CLAIM-APPROVAL | Lecturer approves first-time claims with an approve-all-matching button; duplicate claims never auto-approve; claims can be revoked (audited) | CONFIRMED | Owner decision |
 | INST-VERIFY | Lecturers who join an institution by selection show as unverified until the institution admin approves; never blocks them | PROVISIONAL | Mitigates false-affiliation risk |
 | FE-API-ORIGIN | Dev frontend reaches the API through a Vite proxy (same origin); production uses a reverse proxy | PROVISIONAL | Simplifies session cookies and CSRF; CORS stays configured as a fallback |
+| DEVICE-SIGNAL | Each app installation has a random ID; two accounts submitting from one installation in a session are both flagged Requires attention | PROVISIONAL | Detect and flag, never auto-block. Weak signal: storage can be cleared. Never claim it prevents proxy attendance |
+| MANUAL-MARK | Lecturer can mark a roster student present manually with a mandatory reason; audited and labelled separately | PROVISIONAL | Fallback for students without a capable phone |
+| SESSION-POLICY | Staff sessions last 12 hours; login limited to 5 attempts per minute per email and 20 per minute per address | PROVISIONAL | Tune with pilot feedback |
+| API-ERRORS | Every API error uses {"error": {"code", "message"}} with stable codes | PROVISIONAL | Documented in docs/api/auth.md |
