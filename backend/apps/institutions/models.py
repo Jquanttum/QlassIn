@@ -23,6 +23,10 @@ class Institution(models.Model):
         INSTITUTION = "institution", "Institution"
         PERSONAL = "personal", "Personal workspace"
 
+    class Verification(models.TextChoices):
+        SELF_DECLARED = "self_declared", "Self-declared"
+        VERIFIED = "verified", "Verified"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=200)
     code = models.CharField(
@@ -41,6 +45,16 @@ class Institution(models.Model):
     timezone = models.CharField(
         max_length=64, default="UTC", validators=[validate_timezone]
     )
+    verification = models.CharField(
+        max_length=20, choices=Verification.choices, default=Verification.SELF_DECLARED
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -50,10 +64,46 @@ class Institution(models.Model):
                 condition=Q(code=Lower("code")),
                 name="institution_code_is_lowercase",
             ),
+            models.UniqueConstraint(
+                Lower("name"),
+                condition=Q(kind="institution"),
+                name="institution_name_unique_ci",
+            ),
         ]
 
     def __str__(self):
         return self.name
+
+
+class Department(models.Model):
+    """A department inside one institution (the tenant boundary)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    institution = models.ForeignKey(
+        Institution, on_delete=models.PROTECT, related_name="departments"
+    )
+    name = models.CharField(max_length=200)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                Lower("name"),
+                "institution",
+                name="uniq_department_institution_name_ci",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.institution})"
 
 
 class Membership(models.Model):
@@ -76,8 +126,22 @@ class Membership(models.Model):
     )
     role = models.CharField(max_length=30, choices=Role.choices)
     member_id = models.CharField(max_length=64, blank=True, default="")
+    department = models.ForeignKey(
+        Department,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="memberships",
+    )
+    # Set when someone with authority confirms this person's affiliation.
+    verified_at = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        super().clean()
+        if self.department_id and self.department.institution_id != self.institution_id:
+            raise ValidationError("The department belongs to a different institution.")
 
     class Meta:
         constraints = [

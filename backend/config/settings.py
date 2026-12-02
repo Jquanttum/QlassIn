@@ -121,3 +121,12 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+
+
+# --- Public search and signup throttling (Task 7) ---
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update({"signup_ip": "10/hour", "search_ip": "60/min"})
+
+# Number of reverse proxies in front of Django. 0 means the client address is the
+# connection itself and X-Forwarded-For is ignored, so it cannot be used to dodge
+# throttles. Set this to the real proxy count when deploying behind one.
+REST_FRAMEWORK["NUM_PROXIES"] = 0

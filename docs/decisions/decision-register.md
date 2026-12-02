@@ -44,3 +44,9 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | MANUAL-MARK | Lecturer can mark a roster student present manually with a mandatory reason; audited and labelled separately | PROVISIONAL | Fallback for students without a capable phone |
 | SESSION-POLICY | Staff sessions last 12 hours; login limited to 5 attempts per minute per email and 20 per minute per address | PROVISIONAL | Tune with pilot feedback |
 | API-ERRORS | Every API error uses {"error": {"code", "message"}} with stable codes | PROVISIONAL | Documented in docs/api/auth.md |
+| PERSONAL-WORKSPACE | A lecturer without a university gets a private workspace (kind personal), never listed in search | PROVISIONAL | Supports individual lecturer mode (OD-010) |
+| TENANT-404 | Non-members get 404 identical to a missing institution; members lacking a role get 403; roles are checked per institution | PROVISIONAL | Stops id probing; tests in tests/test_tenant_isolation.py |
+| FOUNDER-ADMIN | The lecturer who creates a new institution becomes its first administrator; the institution stays self-declared until verified | PROVISIONAL | Refines INST-VERIFY |
+| SIGNUP-EMAIL-UNVERIFIED | Signup does not verify email ownership until an email provider exists; signup says when an email is already registered | PROVISIONAL | Known risk; fix before a real pilot (OD-013) |
+| CLASS-AFTER-SIGNUP | The lecturer creates the first class right after signing in (Task 8), not inside the signup form | PROVISIONAL | Deviation from LECT-SIGNUP: courses do not exist yet |
+| PROXY-COUNT | NUM_PROXIES is 0 now; set it to the real proxy count when deploying behind a reverse proxy | PROVISIONAL | Part of hosting decision OD-011. Prevents throttle bypass via X-Forwarded-For |

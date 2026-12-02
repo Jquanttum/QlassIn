@@ -40,7 +40,7 @@ def build_me_payload(user):
 
     memberships = (
         Membership.objects.filter(user=user, is_active=True, institution__is_active=True)
-        .select_related("institution")
+        .select_related("institution", "department")
         .order_by("institution__name", "role")
     )
     return {
@@ -50,10 +50,17 @@ def build_me_payload(user):
                 "id": str(m.pk),
                 "role": m.role,
                 "member_id": m.member_id,
+                "verified": m.verified_at is not None,
+                "department": (
+                    {"id": str(m.department_id), "name": m.department.name}
+                    if m.department_id
+                    else None
+                ),
                 "institution": {
                     "id": str(m.institution_id),
                     "name": m.institution.name,
                     "code": m.institution.code,
+                    "verification": m.institution.verification,
                 },
             }
             for m in memberships
