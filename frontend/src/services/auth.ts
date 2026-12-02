@@ -1,0 +1,31 @@
+import { apiGet, apiPost } from './http'
+
+export interface InstitutionSummary {
+  id: string
+  name: string
+  code: string
+}
+
+export interface MembershipSummary {
+  id: string
+  role: string
+  member_id: string
+  institution: InstitutionSummary
+}
+
+export interface CurrentUser {
+  user: { id: string; full_name: string; email: string }
+  memberships: MembershipSummary[]
+}
+
+export function login(email: string, password: string): Promise<CurrentUser> {
+  return apiPost<CurrentUser>('/api/v1/auth/login/', { email, password })
+}
+
+export function logout(): Promise<null> {
+  return apiPost<null>('/api/v1/auth/logout/')
+}
+
+export function getCurrentUser(): Promise<CurrentUser> {
+  return apiGet<CurrentUser>('/api/v1/auth/me/')
+}

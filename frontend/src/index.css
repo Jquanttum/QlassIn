@@ -78,3 +78,54 @@ button:focus-visible {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
+
+.field {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+input:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  margin: 0 0 0.9rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--red);
+  color: var(--red);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.roles {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.card + .card {
+  margin-top: 1rem;
+}
