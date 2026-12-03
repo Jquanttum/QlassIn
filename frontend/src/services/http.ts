@@ -2,18 +2,26 @@ export class ApiError extends Error {
   readonly status: number
   readonly code: string
   readonly retryAfterSeconds?: number
+  readonly details?: unknown
 
-  constructor(status: number, code: string, message: string, retryAfterSeconds?: number) {
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    retryAfterSeconds?: number,
+    details?: unknown,
+  ) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.retryAfterSeconds = retryAfterSeconds
+    this.details = details
   }
 }
 
 interface ErrorBody {
-  error?: { code?: string; message?: string; retry_after_seconds?: number }
+  error?: { code?: string; message?: string; retry_after_seconds?: number; details?: unknown }
 }
 
 const CSRF_COOKIE = 'csrftoken'
@@ -68,6 +76,7 @@ async function send(method: string, path: string, body?: unknown): Promise<unkno
     error?.code ?? 'error',
     error?.message ?? 'Something went wrong.',
     error?.retry_after_seconds,
+    error?.details,
   )
 }
 

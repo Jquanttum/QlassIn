@@ -1,7 +1,7 @@
 # QlassIn Progress Record
 
 ## Current stage
-Phase 2: Identity and institutional foundation. Backend for lecturer signup, institution search and tenant isolation is done (Task 7A). Signup screen is next (Task 7B).
+Phase 2: Identity and institutional foundation. Lecturer signup works end to end: API (Task 7A) and screen (Task 7B). Courses and rosters are next (Task 8).
 
 ## Completed
 - Environment inspected; PostgreSQL 18 running; database qattend_db and role qattend_user created
@@ -15,11 +15,12 @@ Phase 2: Identity and institutional foundation. Backend for lecturer signup, ins
 - Tenant isolation helpers (apps/institutions/access.py) and adversarial cross-institution tests
 - Throttle fix: X-Forwarded-For can no longer be used to dodge per-address limits (NUM_PROXIES = 0)
 - React frontend: API client with rotating CSRF handling, sign-in screen, signed-in page, sign-out, server status
+- Lecturer signup screen: account details, workplace choice, institution search-and-select (or add new), department search-and-select (or add new), duplicate hand-off to the existing record, personal workspace route
+- Signed-in page shows department and an 'Awaiting confirmation' badge for unconfirmed memberships
 - Dev-only command create_test_lecturer
-- Tests: 108 backend, 20 frontend, all passing; lint and build clean
+- Tests: 108 backend, 42 frontend, all passing; lint and build clean
 
 ## Outstanding
-- Signup screen: institution and department search-and-select (Task 7B)
 - Courses (classes) and roster import (Task 8); the lecturer defines the first class right after signup
 - Signer service, enrolment window, join QR, student claim and index-number login (Task 9)
 - Email verification and password reset (needs an email provider), contribution guide, threat model v0, status state diagram
@@ -34,6 +35,7 @@ Phase 2: Identity and institutional foundation. Backend for lecturer signup, ins
 - Throttle counters live in process memory: a shared cache (for example Redis) is needed in production; NUM_PROXIES must match the real proxy count when deployed behind a proxy
 - A department's institution is checked in code and tests, not by a database constraint (Django has no composite foreign keys)
 - Unused Vite template assets remain in frontend
+- Signup screen has been tested with automated tests and a faked server; it needs a real-browser pass (keyboard, phone-width screen)
 
 ## Pending decisions
 OD-011 (hosting), OD-012 (retention and privacy), DEVICE-SIGNAL and MANUAL-MARK (awaiting owner view)

@@ -99,6 +99,32 @@ describe('apiPost', () => {
     expect(error).toMatchObject({ status: 429, code: 'rate_limited', retryAfterSeconds: 42 })
   })
 
+  it('keeps the error details so screens can react to them', async () => {
+    document.cookie = 'csrftoken=t; path=/'
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        jsonResponse(
+          {
+            error: {
+              code: 'duplicate_name',
+              message: 'x',
+              details: { kind: 'institution', existing_id: 'abc' },
+            },
+          },
+          409,
+        ),
+      ),
+    )
+
+    const error = await apiPost('/api/v1/auth/signup/lecturer/', {}).catch((e: unknown) => e)
+    expect(error).toMatchObject({
+      status: 409,
+      code: 'duplicate_name',
+      details: { kind: 'institution', existing_id: 'abc' },
+    })
+  })
+
   it('reports a network failure as network_error', async () => {
     document.cookie = 'csrftoken=t; path=/'
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))

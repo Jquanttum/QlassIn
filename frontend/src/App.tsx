@@ -1,7 +1,15 @@
+import { useState } from 'react'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { useAuth } from './features/auth/auth-context'
 import LoginPage from './features/auth/LoginPage'
 import DashboardPage from './features/dashboard/DashboardPage'
+import SignupPage from './features/signup/SignupPage'
+
+function SignedOut() {
+  const [view, setView] = useState<'login' | 'signup'>('login')
+  if (view === 'signup') return <SignupPage onBackToLogin={() => setView('login')} />
+  return <LoginPage onCreateAccount={() => setView('signup')} />
+}
 
 function Screen() {
   const { state, retry } = useAuth()
@@ -28,7 +36,7 @@ function Screen() {
     )
   }
 
-  if (state.status === 'signedOut') return <LoginPage />
+  if (state.status === 'signedOut') return <SignedOut />
   return <DashboardPage current={state.current} />
 }
 

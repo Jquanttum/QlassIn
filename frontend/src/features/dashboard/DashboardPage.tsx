@@ -37,6 +37,10 @@ function DashboardPage({ current }: { current: CurrentUser }) {
             {current.memberships.map((membership) => (
               <li key={membership.id}>
                 {ROLE_LABELS[membership.role] ?? membership.role} at {membership.institution.name}
+                {membership.department ? ` (${membership.department.name})` : ''}
+                {!membership.verified ? (
+                  <span className="badge badge-pending">Awaiting confirmation</span>
+                ) : null}
               </li>
             ))}
           </ul>

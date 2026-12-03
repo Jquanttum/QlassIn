@@ -24,7 +24,7 @@ function describeLoginError(error: unknown): string {
   return 'Something went wrong. Please try again.'
 }
 
-function LoginPage() {
+function LoginPage({ onCreateAccount }: { onCreateAccount: () => void }) {
   const { signIn } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -87,6 +87,12 @@ function LoginPage() {
             {submitting ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
+        <p className="muted">
+          New lecturer?{' '}
+          <button type="button" className="link-button" onClick={onCreateAccount}>
+            Create an account
+          </button>
+        </p>
       </section>
       <ServerStatus />
     </main>

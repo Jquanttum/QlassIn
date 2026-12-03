@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { getCurrentUser, login, logout } from '../../services/auth'
+import {
+  getCurrentUser,
+  login,
+  logout,
+  signUpLecturer,
+  type SignupPayload,
+} from '../../services/auth'
 import { ApiError } from '../../services/http'
 import { AuthContext, type AuthContextValue, type AuthState } from './auth-context'
 
@@ -34,6 +40,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: 'signedIn', current })
   }, [])
 
+  const signUp = useCallback(async (payload: SignupPayload) => {
+    const current = await signUpLecturer(payload)
+    setState({ status: 'signedIn', current })
+  }, [])
+
   const signOut = useCallback(async () => {
     try {
       await logout()
@@ -47,8 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo<AuthContextValue>(
-    () => ({ state, signIn, signOut, retry }),
-    [state, signIn, signOut, retry],
+    () => ({ state, signIn, signUp, signOut, retry }),
+    [state, signIn, signUp, signOut, retry],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

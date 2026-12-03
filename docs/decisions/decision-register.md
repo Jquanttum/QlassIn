@@ -50,3 +50,6 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | SIGNUP-EMAIL-UNVERIFIED | Signup does not verify email ownership until an email provider exists; signup says when an email is already registered | PROVISIONAL | Known risk; fix before a real pilot (OD-013) |
 | CLASS-AFTER-SIGNUP | The lecturer creates the first class right after signing in (Task 8), not inside the signup form | PROVISIONAL | Deviation from LECT-SIGNUP: courses do not exist yet |
 | PROXY-COUNT | NUM_PROXIES is 0 now; set it to the real proxy count when deploying behind a reverse proxy | PROVISIONAL | Part of hosting decision OD-011. Prevents throttle bypass via X-Forwarded-For |
+| SIGNUP-FLOW | Lecturer signup is four steps (account, workplace, institution, department); personal route is two steps; search comes before add-new | PROVISIONAL | Refines LECT-SIGNUP and INST-SELECT |
+| DUP-HANDOFF | On a duplicate-name response the screen switches to the existing record instead of showing an error | PROVISIONAL | Prevents duplicate institutions and departments |
+| UNCONFIRMED-BADGE | The signed-in page marks memberships nobody has confirmed with an amber "Awaiting confirmation" badge | PROVISIONAL | Implements the unverified signal from INST-VERIFY |

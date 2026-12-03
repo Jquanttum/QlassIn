@@ -22,7 +22,14 @@ const LECTURER = {
       id: 'm1',
       role: 'lecturer',
       member_id: '',
-      institution: { id: 'i1', name: 'Test University', code: 'test-university' },
+      verified: false,
+      department: { id: 'd1', name: 'Physics' },
+      institution: {
+        id: 'i1',
+        name: 'Test University',
+        code: 'test-university',
+        verification: 'self_declared',
+      },
     },
   ],
 }
@@ -73,7 +80,8 @@ describe('signing in and out', () => {
     })
     render(<App />)
     expect(await screen.findByText('Welcome, Ama Mensah')).toBeInTheDocument()
-    expect(screen.getByText('Lecturer at Test University')).toBeInTheDocument()
+    expect(screen.getByText('Lecturer at Test University (Physics)')).toBeInTheDocument()
+    expect(screen.getByText('Awaiting confirmation')).toBeInTheDocument()
   })
 
   it('signs in with the right details and shows the dashboard', async () => {
