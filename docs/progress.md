@@ -1,7 +1,7 @@
 # QlassIn Progress Record
 
 ## Current stage
-Phase 2: Identity and institutional foundation. Lecturer signup works end to end: API (Task 7A) and screen (Task 7B). Courses and rosters are next (Task 8).
+Phase 2: Identity and institutional foundation. Courses and rosters: API done (Task 8A). Their screens are next (Task 8B).
 
 ## Completed
 - Environment inspected; PostgreSQL 18 running; database qattend_db and role qattend_user created
@@ -18,16 +18,19 @@ Phase 2: Identity and institutional foundation. Lecturer signup works end to end
 - Lecturer signup screen: account details, workplace choice, institution search-and-select (or add new), department search-and-select (or add new), duplicate hand-off to the existing record, personal workspace route
 - Signed-in page shows department and an 'Awaiting confirmation' badge for unconfirmed memberships
 - Dev-only command create_test_lecturer
-- Tests: 108 backend, 42 frontend, all passing; lint and build clean
+- Courses and rosters API: create and list classes, archive and re-open, class list with add, remove and CSV import, with adversarial access tests (checked by deliberately breaking the rules)
+- Tests: 186 backend, 42 frontend, all passing; lint and build clean
 
 ## Outstanding
-- Courses (classes) and roster import (Task 8); the lecturer defines the first class right after signup
+- Courses and roster screens: class list, create form, class list page with add, remove and CSV upload (Task 8B); the lecturer defines the first class right after signup
 - Signer service, enrolment window, join QR, student claim and index-number login (Task 9)
 - Email verification and password reset (needs an email provider), contribution guide, threat model v0, status state diagram
 - Institution administrator screens: approve lecturers (sets Membership.verified_at), merge or deactivate departments
 - Platform operator tooling to verify institutions
 
 ## Known issues
+- Rosters hold student names and index numbers (personal data): retention and deletion rules are still open (OD-012)
+- There is no audit table yet: course and roster changes are written to the server log only
 - psql is not on PATH (full path: C:\Program Files\PostgreSQL\18\bin\psql.exe)
 - Project path contains a space: always quote paths
 - postgres superuser password needs a clean reset (postponed by owner; the previous one was exposed in chat)
@@ -44,9 +47,10 @@ OD-011 (hosting), OD-012 (retention and privacy), DEVICE-SIGNAL and MANUAL-MARK 
 Python 3.13.17, Django 6.1.3, DRF 3.18.3, psycopg 3.3.8, Node v26.13.1, React 19.3.1, Vite 8.4.0, TypeScript 6.0.3, Vitest 5.1.2, ESLint 10.15
 
 ## Migrations
-accounts.0001_initial, institutions.0001_initial, institutions.0002_departments_and_verification
+accounts.0001_initial, institutions.0001_initial, institutions.0002_departments_and_verification, courses.0001_initial
 
 ## API status
 - GET /api/v1/health/ - public
 - Auth and signup: see docs/api/auth.md
 - Institutions: see docs/api/institutions.md
+- Courses and rosters: see docs/api/courses.md

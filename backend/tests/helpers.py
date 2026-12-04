@@ -48,3 +48,21 @@ def csrf_client():
     client.get(CSRF)
     client.credentials(HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
     return client
+
+
+def make_course(institution, department, *assigned_users, code="PHY101", **overrides):
+    """Create a course and assign the given users to it."""
+    from apps.courses.models import Course, CourseAssignment
+
+    fields = {"title": "Mechanics", "academic_year": "2026/2027", "semester": "first"}
+    fields.update(overrides)
+    course = Course.objects.create(institution=institution, department=department, code=code, **fields)
+    for user in assigned_users:
+        CourseAssignment.objects.create(course=course, user=user)
+    return course
+
+
+def make_roster_entry(course, index="10001", name="Student One"):
+    from apps.courses.models import RosterEntry
+
+    return RosterEntry.objects.create(course=course, index_number=index, full_name=name)

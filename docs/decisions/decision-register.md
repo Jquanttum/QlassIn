@@ -53,3 +53,9 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | SIGNUP-FLOW | Lecturer signup is four steps (account, workplace, institution, department); personal route is two steps; search comes before add-new | PROVISIONAL | Refines LECT-SIGNUP and INST-SELECT |
 | DUP-HANDOFF | On a duplicate-name response the screen switches to the existing record instead of showing an error | PROVISIONAL | Prevents duplicate institutions and departments |
 | UNCONFIRMED-BADGE | The signed-in page marks memberships nobody has confirmed with an amber "Awaiting confirmation" badge | PROVISIONAL | Implements the unverified signal from INST-VERIFY |
+| COURSE-MODEL | A class is a code, title, academic year, semester and optional section; one per institution for each combination; archived, never deleted | PROVISIONAL | Owner accepted the proposed defaults |
+| COURSE-ACCESS | Assigned lecturers and institution admins reach a class; everyone else gets 404; access ends with the staff membership | PROVISIONAL | Tests in tests/test_course_tenancy.py |
+| ROSTER-IMPORT | CSV with index_number and full_name; tolerant headers; UTF-8 or Windows-1252; 1 MB and 2000 rows; good rows saved, bad rows reported; idempotent | PROVISIONAL | Excel import may follow |
+| ROSTER-REMOVE | Removing a student deactivates the entry; adding again reactivates it | PROVISIONAL | Keeps history |
+| NAME-SAFETY | Names starting with = + - or @ are refused; exports must still neutralise them | PROVISIONAL | Prevents spreadsheet formula injection |
+| DEPT-ADMIN-CLASSES | Department administrators have no class access yet | DEFERRED | Add with department-level reports |

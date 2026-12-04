@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "apps.accounts",
     "apps.institutions",
+    "apps.courses",
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,7 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update({"signup_ip": "10/hour", "search
 # connection itself and X-Forwarded-For is ignored, so it cannot be used to dodge
 # throttles. Set this to the real proxy count when deploying behind one.
 REST_FRAMEWORK["NUM_PROXIES"] = 0
+
+
+# --- Courses and rosters (Task 8) ---
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"].update({"roster_import": "20/hour"})

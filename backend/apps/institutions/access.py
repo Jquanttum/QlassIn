@@ -10,6 +10,11 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from .models import Institution, Membership
 
 ADMIN_ROLES = (Membership.Role.INSTITUTION_ADMIN,)
+STAFF_ROLES = (
+    Membership.Role.LECTURER,
+    Membership.Role.INSTITUTION_ADMIN,
+    Membership.Role.DEPARTMENT_ADMIN,
+)
 
 
 def active_memberships(user, roles=None):
