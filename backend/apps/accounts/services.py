@@ -60,6 +60,7 @@ def build_me_payload(user):
                     "id": str(m.institution_id),
                     "name": m.institution.name,
                     "code": m.institution.code,
+                    "kind": m.institution.kind,
                     "verification": m.institution.verification,
                 },
             }

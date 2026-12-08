@@ -67,7 +67,7 @@ Known behaviour: the response to an already-registered email says so. This helps
 
 ## The "me" payload
 
-{"user": {"id", "full_name", "email"}, "memberships": [{"id", "role", "member_id", "verified", "department": {"id", "name"} or null, "institution": {"id", "name", "code", "verification"}}]}
+{"user": {"id", "full_name", "email"}, "memberships": [{"id", "role", "member_id", "verified", "department": {"id", "name"} or null, "institution": {"id", "name", "code", "kind", "verification"}}]}
 
 ## Other error codes
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, apiGet, apiPost, readCookie } from './http'
+import { ApiError, SESSION_EXPIRED_EVENT, apiDelete, apiGet, apiPatch, apiPost, readCookie } from './http'
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -149,5 +149,54 @@ describe('apiGet', () => {
     await apiGet('/api/v1/auth/me/')
 
     expect(headersOf(fetchMock, 0)['X-CSRFToken']).toBeUndefined()
+  })
+})
+
+describe('other write methods and uploads', () => {
+  it('sends PATCH and DELETE with the CSRF token', async () => {
+    document.cookie = 'csrftoken=t; path=/'
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await apiPatch('/api/v1/courses/1/', { title: 'New' })
+    await apiDelete('/api/v1/courses/1/roster/2/')
+
+    expect((fetchMock.mock.calls[0][1] as RequestInit).method).toBe('PATCH')
+    expect(headersOf(fetchMock, 0)['X-CSRFToken']).toBe('t')
+    expect((fetchMock.mock.calls[1][1] as RequestInit).method).toBe('DELETE')
+    expect(headersOf(fetchMock, 1)['X-CSRFToken']).toBe('t')
+  })
+
+  it('lets the browser set the content type for file uploads', async () => {
+    document.cookie = 'csrftoken=t; path=/'
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }))
+    vi.stubGlobal('fetch', fetchMock)
+    const form = new FormData()
+    form.append('file', new File(['a,b'], 'roster.csv'))
+
+    await apiPost('/api/v1/courses/1/roster/import/', form)
+
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(init.body).toBe(form)
+    expect(headersOf(fetchMock, 0)['Content-Type']).toBeUndefined()
+    expect(headersOf(fetchMock, 0)['X-CSRFToken']).toBe('t')
+  })
+})
+
+describe('session expiry', () => {
+  it('announces an ended session for normal requests', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(jsonResponse({ error: { code: 'not_authenticated', message: 'x' } }, 403)),
+    )
+    const heard = vi.fn()
+    window.addEventListener(SESSION_EXPIRED_EVENT, heard)
+
+    await apiGet('/api/v1/courses/').catch(() => null)
+    expect(heard).toHaveBeenCalledTimes(1)
+
+    await apiGet('/api/v1/auth/me/').catch(() => null)  // the start-up check is expected to fail when signed out
+    expect(heard).toHaveBeenCalledTimes(1)
+    window.removeEventListener(SESSION_EXPIRED_EVENT, heard)
   })
 })

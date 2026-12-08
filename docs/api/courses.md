@@ -22,7 +22,7 @@ A class is reachable if you are assigned to it AND still hold an active staff me
 Body: institution_id, code (2 to 30), title (3 to 200), academic_year, semester ("first", "second" or "third"), optional section (up to 30), optional department_id.
 
 - You must hold a staff role in that institution (404 if you are not a member, 403 if you are only a student).
-- department_id defaults to your own department in that institution; it must belong to the institution.
+- department_id defaults to your own department in that institution; it must belong to the institution. A personal workspace has no departments, so its classes go in a default department named General.
 - code and section are stored upper-case with single spaces. academic_year accepts 2026/2027, 2026-2027 or 2026 / 2027 and is stored as 2026/2027; the two years must be consecutive.
 - One class per institution, code, section, academic year and semester. Otherwise 409 duplicate_course. details.existing_id is included only when you are allowed to see that class; the message suggests adding a section.
 

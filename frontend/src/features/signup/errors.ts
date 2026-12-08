@@ -1,4 +1,5 @@
 import { ApiError } from '../../services/http'
+import { collectMessages } from '../../services/problems'
 import type { SignupStep } from './payload'
 
 export interface SignupProblem {
@@ -18,13 +19,6 @@ const FIELD_TO_STEP: Record<string, { step: SignupStep; field?: SignupProblem['f
   new_institution: { step: 'institution' },
   department_id: { step: 'department' },
   new_department: { step: 'department' },
-}
-
-function collectMessages(value: unknown): string[] {
-  if (typeof value === 'string') return [value]
-  if (Array.isArray(value)) return value.flatMap(collectMessages)
-  if (value && typeof value === 'object') return Object.values(value).flatMap(collectMessages)
-  return []
 }
 
 export function describeSignupError(error: unknown): SignupProblem {

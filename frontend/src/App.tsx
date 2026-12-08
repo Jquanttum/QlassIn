@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { useAuth } from './features/auth/auth-context'
 import LoginPage from './features/auth/LoginPage'
-import DashboardPage from './features/dashboard/DashboardPage'
+import Shell from './app/Shell'
 import SignupPage from './features/signup/SignupPage'
 
 function SignedOut() {
@@ -37,7 +37,7 @@ function Screen() {
   }
 
   if (state.status === 'signedOut') return <SignedOut />
-  return <DashboardPage current={state.current} />
+  return <Shell current={state.current} />
 }
 
 function App() {

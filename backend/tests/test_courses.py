@@ -215,3 +215,27 @@ def test_a_courses_department_must_belong_to_its_institution(uni, physics):
     course = Course(institution=uni, department=foreign, code="X1", title="Xyz", academic_year="2026/2027", semester="first")
     with pytest.raises(ValidationError):
         course.full_clean()
+
+
+def test_a_personal_workspace_lecturer_can_create_a_class_without_choosing_a_department():
+    from tests.helpers import make_member
+
+    workspace = Institution.objects.create(
+        name="Ama's workspace", code="personal-ama", kind=Institution.Kind.PERSONAL
+    )
+    ama = make_member(workspace, "lecturer", "solo@example.com")
+    body = {
+        "institution_id": str(workspace.pk), "code": "ENG101", "title": "Writing skills",
+        "academic_year": "2026/2027", "semester": "first",
+    }
+    first = create(ama, body)
+    assert first.status_code == 201
+    assert first.json()["department"]["name"] == "General"
+    second = create(ama, {**body, "code": "ENG102"})
+    assert second.status_code == 201
+    assert Department.objects.filter(institution=workspace).count() == 1  # reused, not duplicated
+
+
+def test_the_signed_in_payload_says_whether_an_institution_is_a_personal_workspace(uni, physics, lecturer):
+    body = client_for(lecturer).get("/api/v1/auth/me/").json()
+    assert body["memberships"][0]["institution"]["kind"] == "institution"

@@ -59,3 +59,7 @@ Status key: CONFIRMED = approved by owner. PROVISIONAL = recommended, awaiting v
 | ROSTER-REMOVE | Removing a student deactivates the entry; adding again reactivates it | PROVISIONAL | Keeps history |
 | NAME-SAFETY | Names starting with = + - or @ are refused; exports must still neutralise them | PROVISIONAL | Prevents spreadsheet formula injection |
 | DEPT-ADMIN-CLASSES | Department administrators have no class access yet | DEFERRED | Add with department-level reports |
+| HASH-ROUTING | Screens use address-bar hash routes (#/classes) with a small built-in router, not a routing library | PROVISIONAL | Fewer dependencies; revisit if nested or protected routes are needed |
+| CONFIRM-IN-PAGE | Archiving a class and removing a student ask for confirmation inside the page, not with browser pop-ups | PROVISIONAL | Accessible and testable |
+| SESSION-ENDED | Any request that finds the session gone returns the user to sign-in | PROVISIONAL | Sessions last 12 hours (SESSION-POLICY) |
+| PERSONAL-DEPT | A personal workspace gets one default department named General for its classes | PROVISIONAL | Fixes classes for lecturers who teach on their own |

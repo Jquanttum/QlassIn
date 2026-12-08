@@ -1,7 +1,7 @@
 # QlassIn Progress Record
 
 ## Current stage
-Phase 2: Identity and institutional foundation. Courses and rosters: API done (Task 8A). Their screens are next (Task 8B).
+Phase 2: Identity and institutional foundation. Courses and rosters work end to end: API (Task 8A) and screens (Task 8B). The student enrolment QR is next (Task 9).
 
 ## Completed
 - Environment inspected; PostgreSQL 18 running; database qattend_db and role qattend_user created
@@ -19,11 +19,14 @@ Phase 2: Identity and institutional foundation. Courses and rosters: API done (T
 - Signed-in page shows department and an 'Awaiting confirmation' badge for unconfirmed memberships
 - Dev-only command create_test_lecturer
 - Courses and rosters API: create and list classes, archive and re-open, class list with add, remove and CSV import, with adversarial access tests (checked by deliberately breaking the rules)
-- Tests: 186 backend, 42 frontend, all passing; lint and build clean
+- Class screens: signed-in navigation, My classes (search, filter, paging), create a class, class page with class list (add, remove with confirmation, search, CSV upload with a row-by-row report), archive and re-open with confirmation
+- Personal-workspace lecturers can create classes (default department General)
+- Session-ended handling: any request that finds the session gone returns the user to sign-in
+- Tests: 188 backend, 78 frontend, all passing; lint and build clean
 
 ## Outstanding
-- Courses and roster screens: class list, create form, class list page with add, remove and CSV upload (Task 8B); the lecturer defines the first class right after signup
 - Signer service, enrolment window, join QR, student claim and index-number login (Task 9)
+- Create-class department list shows at most 20 departments (plus the lecturer's own); add search if an institution has many
 - Email verification and password reset (needs an email provider), contribution guide, threat model v0, status state diagram
 - Institution administrator screens: approve lecturers (sets Membership.verified_at), merge or deactivate departments
 - Platform operator tooling to verify institutions
@@ -38,7 +41,7 @@ Phase 2: Identity and institutional foundation. Courses and rosters: API done (T
 - Throttle counters live in process memory: a shared cache (for example Redis) is needed in production; NUM_PROXIES must match the real proxy count when deployed behind a proxy
 - A department's institution is checked in code and tests, not by a database constraint (Django has no composite foreign keys)
 - Unused Vite template assets remain in frontend
-- Signup screen has been tested with automated tests and a faked server; it needs a real-browser pass (keyboard, phone-width screen)
+- Signup and class screens are tested with automated tests and a faked server; they need a real-browser pass (keyboard, phone-width screen)
 
 ## Pending decisions
 OD-011 (hosting), OD-012 (retention and privacy), DEVICE-SIGNAL and MANUAL-MARK (awaiting owner view)

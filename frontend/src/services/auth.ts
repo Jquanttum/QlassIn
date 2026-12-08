@@ -4,6 +4,7 @@ export interface InstitutionSummary {
   id: string
   name: string
   code: string
+  kind: string
   verification: string
 }
 

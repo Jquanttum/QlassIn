@@ -19,7 +19,7 @@ from apps.institutions.access import (
     get_institution_or_404,
     require_role,
 )
-from apps.institutions.models import Department
+from apps.institutions.models import Department, Institution
 
 from .access import courses_for, get_course_or_404
 from .models import RosterEntry
@@ -45,7 +45,16 @@ def _paginate(request, queryset, serializer_class):
     return paginator.get_paginated_response(serializer_class(page, many=True).data)
 
 
+PERSONAL_DEPARTMENT = "General"
+
+
 def _choose_department(user, institution, department_id):
+    if institution.kind == Institution.Kind.PERSONAL:
+        # A private workspace has no departments to pick from, so every class goes in one default.
+        department, _ = Department.objects.get_or_create(
+            institution=institution, name=PERSONAL_DEPARTMENT, defaults={"created_by": user}
+        )
+        return department
     if department_id is None:
         own = active_memberships(user, STAFF_ROLES).filter(
             institution=institution, department__isnull=False

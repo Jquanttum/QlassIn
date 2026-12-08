@@ -6,7 +6,7 @@ import {
   signUpLecturer,
   type SignupPayload,
 } from '../../services/auth'
-import { ApiError } from '../../services/http'
+import { ApiError, SESSION_EXPIRED_EVENT } from '../../services/http'
 import { AuthContext, type AuthContextValue, type AuthState } from './auth-context'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -29,6 +29,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       cancelled = true
     }
   }, [attempt])
+
+  useEffect(() => {
+    const onExpired = () => setState((now) => (now.status === 'signedIn' ? { status: 'signedOut' } : now))
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
+  }, [])
 
   const retry = useCallback(() => {
     setState({ status: 'loading' })
